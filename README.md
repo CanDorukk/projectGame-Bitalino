@@ -2,6 +2,8 @@
 
 EMG-controlled **3D Runner** prototype for paediatric physiotherapy. Muscle contractions acquired through a [BITalino](https://www.bitalino.com/) device are processed by a Python backend and sent to a Unity game over UDP/JSON. The player steers the runner by activating the left or right arm.
 
+> **Status:** Prototype developed for the UBI Project course. Running it requires a BITalino device; there is no published release.
+
 **Demonstration video:** [Google Drive](https://drive.google.com/file/d/1tnBmxs96qQ-lpmGkyMPE0hn4EoF1c6Wj/view?usp=drive_link)
 
 ---
@@ -128,13 +130,13 @@ This produces:
 3DRunner-main/Assets/StreamingAssets/EMG/_internal/
 ```
 
-> `emg_backend.exe` is not committed to Git (see `.gitignore`). You must build it locally before running or shipping the game.
+> The build output in `3DRunner-main/Assets/StreamingAssets/EMG/` is ignored by Git (see `.gitignore`), so build it locally before running or shipping the game. A previously built copy is also stored in `3DRunner-main/StreamingAssets/EMG/`.
 
 ### 4. Open the Unity project
 
 1. Install [Unity Hub](https://unity.com/download) and editor **2021.3.26f1**.
 2. **Add** → select the `3DRunner-main` folder.
-3. Open the **Game** scene under `Assets/Scenes/`.
+3. Open `Assets/Scenes/SampleScene.unity` (the scene listed in Build Settings).
 
 ### 5. Configure the BITalino COM port
 
@@ -152,12 +154,12 @@ Set the correct COM port **before** building the final game executable.
 
 | Menu item | Purpose |
 |-----------|---------|
-| **EMG → Setup EMG UI** | Create missing calibration / UI panels |
+| **EMG → Setup EMG UI (Calibration + Start)** | Create missing calibration / UI panels |
 | **EMG → Clean Scene (Remove Duplicate EMG UI)** | Remove duplicate Start panels |
 
 ### 7. Test in the Unity Editor
 
-Press **Play**. The launcher starts `emg_backend.exe` (or falls back to `python code.py` in the Editor if the exe is missing).
+Press **Play**. The launcher starts `emg_backend.exe`. In the Editor it can run `python code.py` instead (`Editor Prefer Python For Speed`) and also falls back to it if the exe is missing.
 
 ### 8. Build the Windows game
 
@@ -229,4 +231,4 @@ For more technical detail, see [EMG_UNITY_REAL.md](EMG_UNITY_REAL.md).
 
 ## License
 
-The original 3D Runner project is under the [MIT License](3DRunner-main/LICENSE.md). EMG integration components follow the same open-source spirit of the base project.
+The original 3D Runner project is under the [MIT License](3DRunner-main/LICENSE). EMG integration components follow the same open-source spirit of the base project.
